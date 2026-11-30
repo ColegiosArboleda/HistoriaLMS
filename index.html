@@ -1,0 +1,2360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#E4F6F9">
+    <title>2018–2027 | Little Seeds → Colegio Integral La Arboleda</title>
+    <style>
+        /* ==========================================================================
+           ESTÉTICA MINIMALISTA + LIQUID GLASS DE TU PÁGINA WEB (2018–2027)
+           ========================================================================== */
+        :root {
+            --bg-base: #E4F6F9;
+            --bg-mesh:
+                radial-gradient(at 6% 10%, rgba(53, 194, 214, 0.34) 0px, transparent 50%),
+                radial-gradient(at 94% 12%, rgba(255, 208, 21, 0.28) 0px, transparent 48%),
+                radial-gradient(at 88% 88%, rgba(244, 100, 154, 0.22) 0px, transparent 50%),
+                radial-gradient(at 10% 86%, rgba(108, 192, 46, 0.28) 0px, transparent 50%),
+                linear-gradient(135deg, #E2F5FA 0%, #EEF9EC 52%, #FFF8E3 100%);
+            --text-main: #1A2233;
+            --text-muted: #4C5D73;
+            --primary: #1D8FE1;
+            --teal: #006A7A;
+            --green: #2E9F19;
+            --beam-1: #35C2D6;
+            --beam-2: #FFD015;
+            --beam-3: #F4649A;
+            --beam-4: #6CC02E;
+        }
+
+        @property --beam-angle {
+            syntax: "<angle>";
+            inherits: false;
+            initial-value: 0deg;
+        }
+
+        @keyframes spinLightBeam {
+            to { --beam-angle: 360deg; }
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            color-scheme: light;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-base);
+            background-image: var(--bg-mesh);
+            background-attachment: fixed;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 16px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        .ambient-sparkles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .sparkle-dot {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.38;
+            will-change: transform;
+            animation: softFloat 10s ease-in-out infinite alternate;
+        }
+
+        @keyframes softFloat {
+            from { transform: translate3d(0, 0, 0) scale(0.95); }
+            to { transform: translate3d(14px, -12px, 0) scale(1.08); }
+        }
+
+        .minimal-shell {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 900px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+        }
+
+        /* ==========================================================================
+           PANEL ÚNICO LIQUID GLASS CON CÁMARA POR ETAPA
+           ========================================================================== */
+        .liquid-glass-stage {
+            position: relative;
+            width: 100%;
+            border-radius: 32px;
+            padding: 16px 18px 16px;
+            contain: layout paint;
+            background: rgba(255, 255, 255, 0.74);
+            backdrop-filter: blur(18px) saturate(145%);
+            -webkit-backdrop-filter: blur(18px) saturate(145%);
+            border: 2.5px solid transparent;
+            background-image:
+                linear-gradient(135deg, rgba(255, 255, 255, 0.86), rgba(255, 255, 255, 0.56)),
+                conic-gradient(from var(--beam-angle), var(--beam-1), var(--beam-2), var(--beam-3), var(--beam-4), var(--beam-1));
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            animation: spinLightBeam 6.5s linear infinite;
+            box-shadow:
+                inset 0 2px 3px rgba(255, 255, 255, 0.96),
+                0 20px 48px rgba(29, 143, 225, 0.16);
+            overflow: hidden;
+        }
+
+        .stage-top-bar {
+            position: absolute;
+            top: 16px;
+            left: 20px;
+            right: 20px;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            pointer-events: none;
+        }
+
+        .stage-year-pill {
+            padding: 6px 15px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.8px;
+            color: var(--teal);
+            background: rgba(255, 255, 255, 0.88);
+            border: 1px solid rgba(0, 106, 122, 0.16);
+            box-shadow: 0 4px 12px rgba(26, 34, 51, 0.08);
+        }
+
+        .btn-overview-toggle {
+            pointer-events: auto;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 13px;
+            border-radius: 999px;
+            border: 1px solid rgba(0, 106, 122, 0.22);
+            background: rgba(255, 255, 255, 0.88);
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.75rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(26, 34, 51, 0.08);
+            transition: transform 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+        }
+
+        .btn-overview-toggle:hover {
+            transform: translateY(-1px);
+            background: #FFFFFF;
+        }
+
+        .btn-overview-toggle.is-hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .canvas-wrap {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 860 / 400;
+        }
+
+        #timelineCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            cursor: pointer;
+            border-radius: 20px;
+        }
+
+        /* ==========================================================================
+           UN SOLO BOTÓN ACTIVO A LA VEZ (ANIMAR -> DESAPARECER -> SIGUIENTE)
+           ========================================================================== */
+        .single-action-slot {
+            min-height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-step-liquid {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 11px;
+            padding: 15px 38px;
+            border-radius: 999px;
+            font-family: inherit;
+            font-size: 1.08rem;
+            font-weight: 900;
+            letter-spacing: 0.35px;
+            color: #FFFFFF;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.22);
+            cursor: pointer;
+            border: 2.5px solid transparent;
+            background-image:
+                linear-gradient(120deg, #006A7A 0%, #35C2D6 48%, #2E9F19 100%),
+                conic-gradient(from var(--beam-angle), #FFD015, #FFFFFF, #F4649A, #FFD015);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            animation: spinLightBeam 3.6s linear infinite;
+            box-shadow: 0 12px 28px rgba(0, 106, 122, 0.26);
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, box-shadow 0.24s ease;
+        }
+
+        .btn-step-liquid:hover:not(:disabled) {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 16px 34px rgba(0, 106, 122, 0.34);
+        }
+
+        .btn-step-liquid:disabled {
+            cursor: default;
+            opacity: 0.72;
+        }
+
+        .btn-step-liquid.is-leaving {
+            opacity: 0;
+            transform: translateY(-6px) scale(0.92);
+            pointer-events: none;
+        }
+
+        .btn-step-liquid.is-entering {
+            animation: btnPopIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards, spinLightBeam 3.6s linear infinite;
+        }
+
+        @keyframes btnPopIn {
+            from { opacity: 0; transform: translateY(8px) scale(0.92); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .btn-step-icon {
+            width: 22px;
+            height: 22px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-step-year {
+            font-size: 0.78rem;
+            font-weight: 700;
+            opacity: 0.88;
+            padding-left: 8px;
+            border-left: 1px solid rgba(255, 255, 255, 0.42);
+        }
+
+        .btn-restart-minimal {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border-radius: 999px;
+            border: 1.5px solid rgba(0, 106, 122, 0.26);
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            color: var(--teal);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(29, 143, 225, 0.14);
+            transition: transform 0.22s ease, background 0.22s ease;
+            animation: btnPopIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        .btn-restart-minimal:hover {
+            transform: translateY(-2px);
+            background: #FFFFFF;
+        }
+
+        /* ==========================================================================
+           MODAL DE COLLAGE SOBREPUESTO (SIN TEXTO ABAJO + VISOR INDIVIDUAL)
+           ========================================================================== */
+        .collage-modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 9998;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(18, 34, 54, 0.58);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            opacity: 0;
+            transition: opacity 0.24s ease;
+        }
+
+        .collage-modal-backdrop.is-open {
+            opacity: 1;
+        }
+
+        .collage-modal-dialog {
+            position: relative;
+            width: 100%;
+            max-width: 920px;
+            max-height: 90vh;
+            overflow-y: auto;
+            overflow-x: hidden;
+            border-radius: 28px;
+            padding: 18px;
+            background: rgba(255, 255, 255, 0.90);
+            border: 2.5px solid transparent;
+            background-image:
+                linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(242, 250, 253, 0.90)),
+                conic-gradient(from var(--beam-angle), var(--beam-1), var(--beam-2), var(--beam-3), var(--beam-4), var(--beam-1));
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+            animation: spinLightBeam 6s linear infinite;
+            box-shadow: 0 28px 70px rgba(15, 23, 42, 0.34);
+            transform: scale(0.95);
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .collage-modal-backdrop.is-open .collage-modal-dialog {
+            transform: scale(1);
+        }
+
+        .collage-year-tag {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            z-index: 40;
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            letter-spacing: 0.6px;
+            color: var(--teal);
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(0, 106, 122, 0.16);
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.12);
+            pointer-events: none;
+        }
+
+        .collage-close-btn,
+        .single-photo-close-btn {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            border: 2px solid #FFFFFF;
+            background: rgba(26, 34, 51, 0.88);
+            color: #FFFFFF;
+            font-size: 19px;
+            font-weight: 900;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.28);
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .collage-close-btn {
+            position: sticky;
+            top: 0;
+            margin-left: auto;
+            z-index: 45;
+            margin-bottom: -36px;
+        }
+
+        .collage-close-btn:hover,
+        .single-photo-close-btn:hover {
+            background: #E83F44;
+            transform: scale(1.08);
+        }
+
+        /* Muro de fotos sobrepuestas estilo collage */
+        .collage-wall {
+            position: relative;
+            width: 100%;
+            height: min(72vh, 580px);
+            min-height: 440px;
+            margin-top: 8px;
+        }
+
+        .collage-photo-tile {
+            position: absolute;
+            border: 4px solid #FFFFFF;
+            border-radius: 12px;
+            padding: 0;
+            overflow: hidden;
+            background: #E7F7FA;
+            box-shadow: 0 12px 26px rgba(15, 23, 42, 0.22);
+            cursor: pointer;
+            transform-origin: center center;
+            opacity: 0;
+            transform: translate(var(--from-x, 0%), var(--from-y, 0%)) scale(0.38) rotate(0deg);
+            transition:
+                transform 0.56s cubic-bezier(0.22, 1, 0.36, 1) var(--stagger, 0ms),
+                opacity 0.36s ease var(--stagger, 0ms),
+                box-shadow 0.26s ease;
+        }
+
+        .collage-photo-tile.is-center-photo {
+            border-width: 5px;
+            border-radius: 16px;
+            box-shadow: 0 22px 48px rgba(15, 23, 42, 0.34);
+            opacity: 1;
+            transform: scale(0.86) rotate(var(--rot, 0deg));
+            transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.26s ease;
+        }
+
+        .collage-wall.is-spread .collage-photo-tile {
+            opacity: 1;
+            transform: translate(0, 0) scale(1) rotate(var(--rot, 0deg));
+        }
+
+        .collage-photo-tile img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            user-select: none;
+        }
+
+        .collage-photo-tile:hover,
+        .collage-photo-tile:focus-visible {
+            z-index: 38 !important;
+            transform: translate(0, 0) rotate(0deg) scale(1.07) !important;
+            box-shadow: 0 24px 48px rgba(15, 23, 42, 0.36);
+            outline: none;
+        }
+
+        /* Visor de 1 sola foto al hacer clic en una del collage */
+        .single-photo-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 10020;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(12, 22, 36, 0.78);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            opacity: 0;
+            transition: opacity 0.22s ease;
+        }
+
+        .single-photo-backdrop.is-open {
+            opacity: 1;
+        }
+
+        .single-photo-frame {
+            position: relative;
+            max-width: min(90vw, 860px);
+            max-height: 86vh;
+            border-radius: 22px;
+            overflow: hidden;
+            border: 4px solid #FFFFFF;
+            background: #FFFFFF;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.52);
+            transform: scale(0.92);
+            transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .single-photo-backdrop.is-open .single-photo-frame {
+            transform: scale(1);
+        }
+
+        .single-photo-frame img {
+            display: block;
+            max-width: 100%;
+            max-height: 84vh;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .single-photo-close-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 10030;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                background-attachment: scroll;
+            }
+            .liquid-glass-stage {
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+            }
+            .collage-modal-backdrop,
+            .single-photo-backdrop {
+                backdrop-filter: blur(6px);
+                -webkit-backdrop-filter: blur(6px);
+            }
+        }
+
+        /* Modo ligero automático en dispositivos de gama baja (<= 4 GB RAM o <= 4 hilos) */
+        html.perf-lite .liquid-glass-stage,
+        html.perf-lite .btn-step-liquid,
+        html.perf-lite .collage-modal-dialog {
+            animation: none !important;
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+        }
+        html.perf-lite .liquid-glass-stage {
+            background-color: rgba(255, 255, 255, 0.88);
+        }
+        html.perf-lite .collage-modal-backdrop,
+        html.perf-lite .single-photo-backdrop {
+            backdrop-filter: none !important;
+            -webkit-backdrop-filter: none !important;
+        }
+        html.perf-lite .sparkle-dot {
+            animation: none !important;
+        }
+
+        @media (max-width: 600px) {
+            .liquid-glass-stage {
+                padding: 12px 10px 12px;
+                border-radius: 24px;
+            }
+            .canvas-wrap {
+                aspect-ratio: 860 / 460;
+            }
+            .collage-modal-dialog {
+                padding: 14px;
+            }
+            .collage-wall {
+                height: auto;
+                min-height: 0;
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 0;
+                padding: 36px 4px 12px;
+            }
+            .collage-photo-tile {
+                position: relative !important;
+                left: auto !important;
+                top: auto !important;
+                width: 100% !important;
+                height: auto !important;
+                aspect-ratio: 4 / 3;
+                margin: -6px -4px;
+                opacity: 1 !important;
+                transform: rotate(var(--rot, 0deg)) !important;
+            }
+            .collage-photo-tile.is-center-photo {
+                grid-column: 1 / -1;
+                aspect-ratio: 16 / 10;
+                margin: 0 0 8px 0;
+                z-index: 25;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="ambient-sparkles" aria-hidden="true">
+        <div class="sparkle-dot" style="width:320px;height:320px;top:4%;left:4%;background:radial-gradient(circle, rgba(53,194,214,0.65) 0%, rgba(53,194,214,0) 70%);"></div>
+        <div class="sparkle-dot" style="width:340px;height:340px;bottom:4%;right:4%;background:radial-gradient(circle, rgba(108,192,46,0.60) 0%, rgba(108,192,46,0) 70%);animation-delay:1.5s;"></div>
+    </div>
+
+    <main class="minimal-shell" aria-label="Recorrido horizontal 2018 a 2027">
+        <section class="liquid-glass-stage">
+            <div class="stage-top-bar">
+                <span class="stage-year-pill" id="stageYearPill">2018 · SEMBRAR</span>
+                <button type="button" class="btn-overview-toggle is-hidden" id="overviewToggleBtn">⤢ Ver recorrido</button>
+            </div>
+
+            <div class="canvas-wrap">
+                <canvas id="timelineCanvas" width="860" height="400" aria-label="Crecimiento horizontal de semilla a árbol 2018 a 2027"></canvas>
+            </div>
+        </section>
+
+        <!-- Un solo botón activo a la vez -->
+        <div class="single-action-slot" id="singleActionSlot"></div>
+    </main>
+
+    <script>
+        (() => {
+            "use strict";
+
+            /* ======================================================================
+               1. COORDENADAS DEL MUNDO Y ETAPAS (2018–2026 INTERACTIVAS + 2027 PRÓX.)
+               ====================================================================== */
+            // 0:2018, 1:2019, 2:2020, 3:2021, 4:2022, 5:2023, 6:2024, 7:2025, 8:2026, 9:2027
+            const NODE_XS = [130, 285, 440, 595, 750, 905, 1060, 1215, 1410, 1630];
+            const BASE_Y = 235;
+            const LOGICAL_W = 860;
+            const LOGICAL_H = 400;
+
+            /* Regla fija para todos los años: promo.webp al centro (índice 0) y 1.webp..10.webp alrededor */
+            function buildYearPhotos(year, school) {
+                const list = [{ src: `${year}/promo.webp`, caption: `Promo ${year} · ${school}` }];
+                for (let n = 1; n <= 10; n++) {
+                    list.push({ src: `${year}/${n}.webp`, caption: `${year} · Recuerdo ${n}` });
+                }
+                return list;
+            }
+
+            function buildCustomPhotos(year, school, files) {
+                return files.map((file, idx) => ({
+                    src: `${year}/${file}`,
+                    caption: `${year} · ${school} (${idx + 1})`
+                }));
+            }
+
+            const STAGES = [
+                { id: "sembrar",  year: "2018", buttonLabel: "Sembrar",  school: "Little Seeds Montessori",       photos: buildYearPhotos("2018", "Little Seeds Montessori") },
+                { id: "regar",    year: "2019", buttonLabel: "Regar",    school: "Little Seeds Montessori",       photos: buildYearPhotos("2019", "Little Seeds Montessori") },
+                { id: "solear",   year: "2020", buttonLabel: "Solear",   school: "Little Seeds Montessori",       photos: buildCustomPhotos("2020", "Little Seeds Montessori", ["Clausura.webp", "1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "7.webp", "8.webp"]) },
+                { id: "cuidar",   year: "2021", buttonLabel: "Cuidar",   school: "Little Seeds Montessori",       photos: buildCustomPhotos("2021", "Little Seeds Montessori", ["1.webp", "2.webp", "3.webp", "4.webp"]) },
+                { id: "mimar",    year: "2022", buttonLabel: "Mimar",    school: "Little Seeds → Transición",     photos: buildCustomPhotos("2022", "Little Seeds → Transición", ["Clausura.webp", "1.webp", "2.webp", "3.webp", "4.webp", "5.webp"]) },
+                { id: "crecer",   year: "2023", buttonLabel: "Crecer",   school: "Rumbo a La Arboleda",           photos: buildCustomPhotos("2023", "Rumbo a La Arboleda", ["1.webp", "2.webp", "3.webp", "4.webp", "5.webp"]) },
+                { id: "florecer", year: "2024", buttonLabel: "Florecer", school: "Colegio Integral La Arboleda",  photos: buildCustomPhotos("2024", "Colegio Integral La Arboleda", ["Clausura.webp", "1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp", "7.webp", "8.webp", "9.webp"]) },
+                { id: "madurar",  year: "2025", buttonLabel: "Madurar",  school: "Colegio Integral La Arboleda",  photos: buildCustomPhotos("2025", "Colegio Integral La Arboleda", ["Clausura.webp", "1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp", "7.webp", "8.webp", "9.webp", "10.webp"]) },
+                { id: "cosechar", year: "2026", buttonLabel: "Cosechar", school: "Colegio Integral La Arboleda",  photos: buildCustomPhotos("2026", "Colegio Integral La Arboleda", ["clausura.webp", "1.webp", "2.webp", "3.webp", "4.webp", "5.webp", "6.webp", "7.webp", "8.webp"]) }
+            ];
+
+            function getButtonIconSvg(id) {
+                const icons = {
+                    sembrar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3C9 7.5 7 10.5 7 13.5a5 5 0 0 0 10 0C17 10.5 15 7.5 12 3Z"/><path d="M4 20h16"/></svg>',
+                    regar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 2.5C8.5 7.5 6.5 10.5 6.5 14a5.5 5.5 0 0 0 11 0c0-3.5-2-6.5-5.5-11.5Z"/></svg>',
+                    solear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2 12h2.5M19.5 12H22"/></svg>',
+                    cuidar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3Z"/></svg>',
+                    mimar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20s-7-4.4-8.5-9A4.7 4.7 0 0 1 12 6.8 4.7 4.7 0 0 1 20.5 11C19 15.6 12 20 12 20Z"/></svg>',
+                    crecer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20V5M7 9l5-5 5 5"/></svg>',
+                    florecer: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="2.5"/><path d="M12 3a2.6 2.6 0 0 1 2.2 4A2.6 2.6 0 0 1 20 9.5a2.6 2.6 0 0 1-3 3.8A2.6 2.6 0 0 1 15 19a2.6 2.6 0 0 1-6 0 2.6 2.6 0 0 1-2-5.7A2.6 2.6 0 0 1 4 9.5 2.6 2.6 0 0 1 9.8 7 2.6 2.6 0 0 1 12 3Z"/></svg>',
+                    madurar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20V7"/><path d="M12 13c-3.5 0-6-2.2-6-5.5 3.5 0 6 2.2 6 5.5Z"/><path d="M12 11c3.5 0 6-2.2 6-5.5-3.5 0-6 2.2-6 5.5Z"/><circle cx="12" cy="4" r="1.5"/></svg>',
+                    cosechar: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3l2.2 4.8L19 10l-4.8 2.2L12 17l-2.2-4.8L5 10l4.8-2.2L12 3Z"/></svg>'
+                };
+                return icons[id] || "";
+            }
+
+            /* ======================================================================
+               2. ESTADO Y CÁMARA CINEMATOGRÁFICA 2D
+               ====================================================================== */
+            const BRANCH_SPECS = [
+                { stageIdx: 1, dir: -1, len: 54, leaves: 2, color: "#6CC02E", flower: null },
+                { stageIdx: 2, dir: 1,  len: 60, leaves: 3, color: "#35C2D6", flower: null },
+                { stageIdx: 3, dir: -1, len: 68, leaves: 3, color: "#2EC4B6", flower: null },
+                { stageIdx: 4, dir: 1,  len: 72, leaves: 4, color: "#6CC02E", flower: "#F4649A" }
+            ];
+
+            function getStageCameraTarget(index) {
+                if (index === 0) {
+                    return { x: NODE_XS[0], y: BASE_Y + 12, zoom: 2.05 };
+                }
+                if (index >= 1 && index <= 4) {
+                    const spec = BRANCH_SPECS[index - 1];
+                    return {
+                        x: NODE_XS[index] + 14,
+                        y: BASE_Y + spec.dir * (spec.len * 0.42),
+                        zoom: 1.88
+                    };
+                }
+                if (index === 5) {
+                    return { x: NODE_XS[5], y: BASE_Y - 52, zoom: 1.82 };
+                }
+                if (index === 6) {
+                    return { x: NODE_XS[6], y: BASE_Y - 64, zoom: 1.72 };
+                }
+                if (index === 7) {
+                    return { x: NODE_XS[7], y: BASE_Y - 76, zoom: 1.65 };
+                }
+                if (index === 8) {
+                    return { x: NODE_XS[8], y: BASE_Y - 108, zoom: 1.32 };
+                }
+                // 9 => 2027 PRÓXIMAMENTE...
+                return { x: NODE_XS[9], y: BASE_Y - 10, zoom: 1.48 };
+            }
+
+            const initialCam = getStageCameraTarget(0);
+            const state = {
+                currentStep: 0,      // 0..8 (2018..2026)
+                completedCount: 0,   // 0..9 (al llegar a 9 muestra 2027 PRÓXIMAMENTE...)
+                isAnimating: false,
+                isModalOpen: false,
+                isOverview: false,
+                visualProgress: 0,   // 0..9
+                targetProgress: 0,
+                stageActionProgress: new Array(STAGES.length).fill(0), // 0 antes de pulsar el botón -> 1 tras animar
+                growBoost: 0,
+                activeFx: null,
+                particles: [],
+                futurePulseParticles: [],
+                cam: {
+                    x: initialCam.x,
+                    y: initialCam.y,
+                    zoom: initialCam.zoom,
+                    tx: initialCam.x,
+                    ty: initialCam.y,
+                    tz: initialCam.zoom,
+                    speed: 0.08
+                },
+                likes: STAGES.map(s => s.photos.map((_, idx) => ({ liked: false, count: 14 + idx * 3 })))
+            };
+
+            const el = {
+                canvas: document.getElementById("timelineCanvas"),
+                singleActionSlot: document.getElementById("singleActionSlot"),
+                stageYearPill: document.getElementById("stageYearPill"),
+                overviewToggleBtn: document.getElementById("overviewToggleBtn")
+            };
+
+            const isLowPowerDevice =
+                (typeof navigator.deviceMemory === "number" && navigator.deviceMemory <= 4) ||
+                (typeof navigator.hardwareConcurrency === "number" && navigator.hardwareConcurrency <= 4);
+            if (isLowPowerDevice) {
+                document.documentElement.classList.add("perf-lite");
+            }
+
+            const ctx = el.canvas.getContext("2d");
+
+            function resizeCanvas() {
+                const rect = el.canvas.getBoundingClientRect();
+                const cssW = Math.max(320, Math.min(LOGICAL_W, Math.round(rect.width || LOGICAL_W)));
+                const isMobile = window.innerWidth <= 768;
+                const maxDpr = isLowPowerDevice ? 1.25 : (isMobile ? 1.5 : 2);
+                const dpr = Math.min(window.devicePixelRatio || 1, maxDpr);
+
+                const bufW = Math.round(cssW * dpr);
+                const bufH = Math.round(bufW * (LOGICAL_H / LOGICAL_W));
+                if (el.canvas.width !== bufW || el.canvas.height !== bufH) {
+                    el.canvas.width = bufW;
+                    el.canvas.height = bufH;
+                }
+                ctx.setTransform(bufW / LOGICAL_W, 0, 0, bufH / LOGICAL_H, 0, 0);
+            }
+            resizeCanvas();
+
+            let resizeTimer = null;
+            window.addEventListener("resize", () => {
+                window.clearTimeout(resizeTimer);
+                resizeTimer = window.setTimeout(resizeCanvas, 120);
+            }, { passive: true });
+
+            function setCameraTarget(tx, ty, tz, speed = 0.08) {
+                state.cam.tx = tx;
+                state.cam.ty = ty;
+                state.cam.tz = tz;
+                state.cam.speed = speed;
+            }
+
+            /* ======================================================================
+               3. BOTÓN ÚNICO ACTIVO + BOTÓN DE VISTA PANORÁMICA
+               ====================================================================== */
+            function updateHeaderBadges() {
+                const at2027 = state.completedCount >= STAGES.length;
+                if (state.isOverview) {
+                    el.stageYearPill.textContent = at2027 ? "2018 — 2027 · RECORRIDO COMPLETO" : `2018 — ${STAGES[state.currentStep].year}`;
+                    el.overviewToggleBtn.textContent = "◎ Enfocar etapa";
+                } else if (at2027) {
+                    el.stageYearPill.textContent = "2027 · PRÓXIMAMENTE";
+                    el.overviewToggleBtn.textContent = "⤢ Ver recorrido";
+                } else {
+                    const st = STAGES[state.currentStep];
+                    el.stageYearPill.textContent = `${st.year} · ${st.buttonLabel.toUpperCase()}`;
+                    el.overviewToggleBtn.textContent = "⤢ Ver recorrido";
+                }
+                el.overviewToggleBtn.classList.toggle("is-hidden", state.completedCount === 0 || state.isAnimating);
+            }
+
+            function renderActiveButton(withEnterAnim = true) {
+                el.singleActionSlot.innerHTML = "";
+
+                if (state.completedCount >= STAGES.length) {
+                    const viewAllBtn = document.createElement("button");
+                    viewAllBtn.type = "button";
+                    viewAllBtn.className = "btn-restart-minimal";
+                    viewAllBtn.innerHTML = `<span>⤢</span><span>${state.isOverview ? "Enfocar 2027" : "Ver recorrido completo"}</span>`;
+                    viewAllBtn.addEventListener("click", () => {
+                        toggleOverview();
+                        renderActiveButton(false);
+                    });
+
+                    const restartBtn = document.createElement("button");
+                    restartBtn.type = "button";
+                    restartBtn.className = "btn-restart-minimal";
+                    restartBtn.innerHTML = `<span>↺</span><span>Revivir 2018–2027</span>`;
+                    restartBtn.addEventListener("click", resetTimeline);
+
+                    el.singleActionSlot.append(viewAllBtn, restartBtn);
+                    updateHeaderBadges();
+                    return;
+                }
+
+                const stage = STAGES[state.currentStep];
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = `btn-step-liquid${withEnterAnim ? " is-entering" : ""}`;
+                btn.setAttribute("aria-label", `${stage.buttonLabel} (${stage.year})`);
+                btn.innerHTML = `
+                    <span class="btn-step-icon" aria-hidden="true">${getButtonIconSvg(stage.id)}</span>
+                    <span>${stage.buttonLabel}</span>
+                    <span class="btn-step-year">${stage.year}</span>
+                `;
+                btn.addEventListener("click", () => handleCurrentButtonClick(btn));
+                el.singleActionSlot.appendChild(btn);
+                updateHeaderBadges();
+            }
+
+            function toggleOverview() {
+                if (state.isAnimating || state.completedCount === 0) return;
+                state.isOverview = !state.isOverview;
+                if (state.isOverview) {
+                    setCameraTarget(875, BASE_Y - 30, 0.49, 0.085);
+                } else {
+                    const targetIdx = state.completedCount >= STAGES.length ? 9 : state.currentStep;
+                    const t = getStageCameraTarget(targetIdx);
+                    setCameraTarget(t.x, t.y, t.zoom, 0.085);
+                }
+                updateHeaderBadges();
+            }
+
+            el.overviewToggleBtn.addEventListener("click", () => {
+                toggleOverview();
+                if (state.completedCount >= STAGES.length) renderActiveButton(false);
+            });
+
+            /* ======================================================================
+               4. DIBUJO DEL MUNDO HORIZONTAL (SEMILLA -> RAMITAS 2019-2025 -> ÁRBOL 2026 -> 2027)
+               ====================================================================== */
+            function clamp01(v) {
+                return Math.max(0, Math.min(1, v));
+            }
+
+            function stemYAt(x, time = 0) {
+                const wave = Math.sin((x - NODE_XS[0]) * 0.014) * 10;
+                const breeze = Math.sin(time * 0.0016 + x * 0.008) * 1.4;
+                return BASE_Y + wave + breeze;
+            }
+
+            function drawMinimalLeaf(x, y, angle, len, wid, c1, c2, alpha = 1) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(angle);
+                ctx.globalAlpha *= alpha;
+
+                const grad = ctx.createLinearGradient(0, 0, len, 0);
+                grad.addColorStop(0, c1);
+                grad.addColorStop(1, c2);
+
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.bezierCurveTo(len * 0.35, -wid, len * 0.8, -wid * 0.65, len, 0);
+                ctx.bezierCurveTo(len * 0.8, wid * 0.65, len * 0.35, wid, 0, 0);
+                ctx.fillStyle = grad;
+                ctx.fill();
+
+                ctx.strokeStyle = "rgba(0, 106, 122, 0.28)";
+                ctx.lineWidth = 0.85;
+                ctx.stroke();
+
+                ctx.restore();
+            }
+
+            function drawMinimalFlower(x, y, radius, petalColor, time, phase = 0, alpha = 1) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(Math.sin(time * 0.0016 + phase) * 0.14);
+                ctx.globalAlpha *= alpha;
+
+                for (let p = 0; p < 5; p++) {
+                    ctx.save();
+                    ctx.rotate((p * Math.PI * 2) / 5);
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.bezierCurveTo(-radius * 0.4, -radius * 0.4, -radius * 0.36, -radius * 1.15, 0, -radius * 1.25);
+                    ctx.bezierCurveTo(radius * 0.36, -radius * 1.15, radius * 0.4, -radius * 0.4, 0, 0);
+                    ctx.fillStyle = petalColor;
+                    ctx.fill();
+                    ctx.restore();
+                }
+
+                ctx.beginPath();
+                ctx.arc(0, 0, radius * 0.34, 0, Math.PI * 2);
+                ctx.fillStyle = "#FFD015";
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function drawHeartWatercolor(x, y, size, color, alpha) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.scale(size, size);
+                ctx.globalAlpha *= alpha;
+                ctx.beginPath();
+                ctx.moveTo(0, 0.35);
+                ctx.bezierCurveTo(-0.55, -0.1, -0.55, -0.65, 0, -0.25);
+                ctx.bezierCurveTo(0.55, -0.65, 0.55, -0.1, 0, 0.35);
+                ctx.fillStyle = color;
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function drawHorizonGuide() {
+                ctx.save();
+                ctx.setLineDash([4, 7]);
+                ctx.beginPath();
+                for (let x = NODE_XS[0]; x <= NODE_XS[8]; x += 14) {
+                    const y = BASE_Y + Math.sin((x - NODE_XS[0]) * 0.014) * 10;
+                    if (x === NODE_XS[0]) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.strokeStyle = "rgba(0, 106, 122, 0.14)";
+                ctx.lineWidth = 1.4;
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            function drawSeedOrigin(time) {
+                const x = NODE_XS[0];
+                const y = stemYAt(x, time);
+                const bob = Math.sin(time * 0.0022) * 1.1;
+
+                const isSowingNow = state.activeFx && state.activeFx.id === "sembrar";
+                const sowingProg = isSowingNow
+                    ? clamp01((time - state.activeFx.startTime) / state.activeFx.duration)
+                    : 0;
+                const isPlanted = state.completedCount >= 1 || (isSowingNow && sowingProg >= 0.54);
+                const showSeed = isPlanted;
+
+                ctx.save();
+                ctx.translate(x, y);
+
+                // Sombra suave debajo de la maceta
+                ctx.beginPath();
+                ctx.ellipse(0, 44, 24, 5.5, 0, 0, Math.PI * 2);
+                ctx.fillStyle = "rgba(0, 106, 122, 0.16)";
+                ctx.fill();
+
+                // Cuerpo trapezoidal redondeado de la maceta minimalista
+                const potGrad = ctx.createLinearGradient(-22, 4, 22, 44);
+                potGrad.addColorStop(0, "#E69F72");
+                potGrad.addColorStop(0.55, "#C46D3F");
+                potGrad.addColorStop(1, "#9A4D25");
+
+                ctx.beginPath();
+                ctx.moveTo(-24, 6);
+                ctx.lineTo(24, 6);
+                ctx.lineTo(17, 40);
+                ctx.quadraticCurveTo(0, 46, -17, 40);
+                ctx.closePath();
+                ctx.fillStyle = potGrad;
+                ctx.fill();
+                ctx.strokeStyle = "rgba(110, 50, 22, 0.45)";
+                ctx.lineWidth = 1.2;
+                ctx.stroke();
+
+                // Reflejo cristalino sutil en el costado izquierdo de la maceta
+                ctx.beginPath();
+                ctx.moveTo(-17, 13);
+                ctx.lineTo(-13, 37);
+                ctx.strokeStyle = "rgba(255, 255, 255, 0.35)";
+                ctx.lineWidth = 2.2;
+                ctx.lineCap = "round";
+                ctx.stroke();
+
+                // Boca superior y tierra fértil de la maceta
+                ctx.beginPath();
+                ctx.ellipse(0, 4, 27, 7, 0, 0, Math.PI * 2);
+                ctx.fillStyle = "#F2B888";
+                ctx.fill();
+                ctx.strokeStyle = "rgba(110, 50, 22, 0.45)";
+                ctx.lineWidth = 1.2;
+                ctx.stroke();
+
+                ctx.beginPath();
+                ctx.ellipse(0, 4, 22, 4.6, 0, 0, Math.PI * 2);
+                ctx.fillStyle = "#6B4223";
+                ctx.fill();
+
+                // Semilla: flotando sobre la maceta antes de sembrar, o asentada dentro de la tierra
+                if (showSeed) {
+                    const seedY = isPlanted ? 1 : -20 + bob;
+                    ctx.save();
+                    ctx.translate(0, seedY);
+
+                    const aura = ctx.createRadialGradient(0, 0, 3, 0, 0, 28);
+                    aura.addColorStop(0, "rgba(255, 208, 21, 0.40)");
+                    aura.addColorStop(0.55, "rgba(53, 194, 214, 0.14)");
+                    aura.addColorStop(1, "rgba(53, 194, 214, 0)");
+                    ctx.fillStyle = aura;
+                    ctx.beginPath();
+                    ctx.arc(0, 0, 28, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    const seedGrad = ctx.createLinearGradient(-12, -12, 12, 12);
+                    seedGrad.addColorStop(0, "#FFE07D");
+                    seedGrad.addColorStop(0.5, "#C7823B");
+                    seedGrad.addColorStop(1, "#7B4A1E");
+
+                    ctx.rotate(isPlanted ? -0.18 : 0.22);
+                    ctx.beginPath();
+                    ctx.moveTo(14, 0);
+                    ctx.bezierCurveTo(5, -11, -12, -10, -14, 0);
+                    ctx.bezierCurveTo(-12, 10, 5, 11, 14, 0);
+                    ctx.fillStyle = seedGrad;
+                    ctx.fill();
+                    ctx.strokeStyle = "rgba(92, 52, 18, 0.68)";
+                    ctx.lineWidth = 1.3;
+                    ctx.stroke();
+
+                    ctx.beginPath();
+                    ctx.moveTo(-6, -4);
+                    ctx.quadraticCurveTo(1, -7, 7, -2.5);
+                    ctx.strokeStyle = "rgba(255, 255, 255, 0.78)";
+                    ctx.lineWidth = 1.6;
+                    ctx.lineCap = "round";
+                    ctx.stroke();
+
+                    ctx.restore();
+                }
+
+                // Borde frontal del labio de la maceta para integrar la semilla dentro de la tierra
+                ctx.beginPath();
+                ctx.ellipse(0, 4, 25, 6.2, 0, 0.08, Math.PI - 0.08);
+                ctx.strokeStyle = "#E8A274";
+                ctx.lineWidth = 3.2;
+                ctx.lineCap = "round";
+                ctx.stroke();
+
+                ctx.restore();
+            }
+
+            function getHorizontalTipX(progress) {
+                const clamped = Math.max(0, Math.min(8, progress));
+                const idx = Math.floor(clamped);
+                const frac = clamped - idx;
+                if (idx >= 8) return NODE_XS[8];
+                return NODE_XS[idx] + (NODE_XS[idx + 1] - NODE_XS[idx]) * frac;
+            }
+
+            function drawHorizontalMainStem(time, progress) {
+                if (progress <= 0.02) return;
+                const endX = getHorizontalTipX(progress);
+
+                ctx.save();
+                const grad = ctx.createLinearGradient(NODE_XS[0], BASE_Y, endX, BASE_Y);
+                grad.addColorStop(0, "#6CC02E");
+                grad.addColorStop(0.55, "#2E9F19");
+                grad.addColorStop(1, "#006A7A");
+
+                ctx.beginPath();
+                for (let x = NODE_XS[0]; x <= endX; x += 8) {
+                    const y = stemYAt(x, time);
+                    if (x === NODE_XS[0]) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.lineTo(endX, stemYAt(endX, time));
+                ctx.strokeStyle = grad;
+                ctx.lineWidth = 4.6;
+                ctx.lineCap = "round";
+                ctx.stroke();
+
+                ctx.strokeStyle = "rgba(255, 255, 255, 0.42)";
+                ctx.lineWidth = 1.3;
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            function drawBranchesOnStem(time, progress) {
+                const boost = 1 + state.growBoost * 0.16;
+
+                BRANCH_SPECS.forEach((b, idx) => {
+                    const grow = clamp01((progress - (b.stageIdx - 0.65)) * 1.45);
+                    if (grow <= 0.02) return;
+
+                    const act = state.stageActionProgress[b.stageIdx];
+                    const bx = NODE_XS[b.stageIdx];
+                    const by = stemYAt(bx, time);
+                    const sway = Math.sin(time * 0.002 + idx * 1.4) * 4.2;
+                    // Antes de pulsar su botón es una ramita tierna pequeña; al pulsar se estira y abre hojas
+                    const len = b.len * grow * (0.52 + 0.48 * act) * boost;
+                    const leafScale = 0.38 + 0.62 * act;
+
+                    const cx1 = bx + 10 * grow;
+                    const cy1 = by + b.dir * len * 0.45;
+                    const tx = bx + 26 * grow + sway;
+                    const ty = by + b.dir * len;
+
+                    ctx.save();
+                    ctx.beginPath();
+                    ctx.moveTo(bx, by);
+                    ctx.quadraticCurveTo(cx1, cy1, tx, ty);
+                    ctx.strokeStyle = b.color;
+                    ctx.lineWidth = 2.8 * (0.65 + grow * 0.35);
+                    ctx.lineCap = "round";
+                    ctx.stroke();
+
+                    ctx.beginPath();
+                    ctx.arc(bx, by, 4, 0, Math.PI * 2);
+                    ctx.fillStyle = "#FFFFFF";
+                    ctx.fill();
+                    ctx.strokeStyle = b.color;
+                    ctx.lineWidth = 1.6;
+                    ctx.stroke();
+
+                    for (let l = 1; l <= b.leaves; l++) {
+                        const t = l / (b.leaves + 0.6);
+                        if (t > grow) continue;
+                        const mt = 1 - t;
+                        const lx = mt * mt * bx + 2 * mt * t * cx1 + t * t * tx;
+                        const ly = mt * mt * by + 2 * mt * t * cy1 + t * t * ty;
+                        const side = l % 2 === 0 ? 1 : -1;
+                        const lSize = (13 + (1 - t) * 7) * clamp01((grow - t * 0.35) * 1.5) * leafScale;
+                        const ang = b.dir < 0
+                            ? (side > 0 ? -0.45 : -2.65)
+                            : (side > 0 ? 0.45 : 2.65);
+                        drawMinimalLeaf(lx, ly, ang, lSize, lSize * 0.44, "#9BE264", "#2E9F19", grow);
+                    }
+
+                    if (b.flower && act > 0.15) {
+                        ctx.beginPath();
+                        ctx.arc(tx, ty, 3.8 * grow * act, 0, Math.PI * 2);
+                        ctx.fillStyle = b.flower;
+                        ctx.fill();
+                    } else {
+                        const tipAng = b.dir < 0 ? -1.25 : 1.25;
+                        drawMinimalLeaf(tx, ty, tipAng, 13 * grow * leafScale, 5.5 * grow * leafScale, "#8DE05B", "#006A7A", grow);
+                    }
+
+                    ctx.restore();
+                });
+            }
+
+            /* FASES 2023 (Crecer: ramita -> arbolito pequeño), 2024 (Florecer: arbolito -> flor), 2025 (Madurar: arbolito -> 2 flores) */
+            function drawGrowingMiniTrees(time, progress) {
+                const trees = [
+                    { stageIdx: 5, trunkH: 58, trunkW: 4.5, canopyScale: 0.72, flowerCount: 0 },
+                    { stageIdx: 6, trunkH: 74, trunkW: 5.5, canopyScale: 0.90, flowerCount: 1 },
+                    { stageIdx: 7, trunkH: 88, trunkW: 6.2, canopyScale: 1.04, flowerCount: 2 }
+                ];
+
+                trees.forEach((tr, idx) => {
+                    const grow = clamp01((progress - (tr.stageIdx - 0.65)) * 1.45);
+                    if (grow <= 0.02) return;
+
+                    const act = state.stageActionProgress[tr.stageIdx];
+                    const bx = NODE_XS[tr.stageIdx];
+                    const by = stemYAt(bx, time);
+                    const sway = Math.sin(time * 0.0018 + idx * 1.1) * 2.2;
+
+                    ctx.save();
+                    ctx.globalAlpha *= grow;
+                    ctx.translate(bx, by);
+                    ctx.scale(grow, grow);
+
+                    // Nudo de unión en el tallo horizontal
+                    ctx.beginPath();
+                    ctx.arc(0, 0, 4.2, 0, Math.PI * 2);
+                    ctx.fillStyle = "#FFFFFF";
+                    ctx.fill();
+                    ctx.strokeStyle = "#2E9F19";
+                    ctx.lineWidth = 1.6;
+                    ctx.stroke();
+
+                    // En 2023 (Crecer): antes de pulsar el botón es una ramita verde vertical; al pulsar se convierte en arbolito pequeño
+                    if (tr.stageIdx === 5 && act < 0.99) {
+                        const twigAlpha = clamp01(1 - act * 1.35);
+                        if (twigAlpha > 0.02) {
+                            ctx.save();
+                            ctx.globalAlpha *= twigAlpha;
+                            ctx.beginPath();
+                            ctx.moveTo(0, 0);
+                            ctx.quadraticCurveTo(4, -22, 2 + sway, -44);
+                            ctx.strokeStyle = "#2E9F19";
+                            ctx.lineWidth = 2.8;
+                            ctx.lineCap = "round";
+                            ctx.stroke();
+                            drawMinimalLeaf(1, -18, -2.5, 13, 5.5, "#9BE264", "#2E9F19", twigAlpha);
+                            drawMinimalLeaf(2, -30, -0.5, 13, 5.5, "#9BE264", "#2E9F19", twigAlpha);
+                            drawMinimalLeaf(2 + sway, -44, -1.4, 14, 6, "#8DE05B", "#006A7A", twigAlpha);
+                            ctx.restore();
+                        }
+                    }
+
+                    // Factor de transformación a arbolito (en 2023 crece de 0->1 al pulsar Crecer; en 2024 y 2025 el arbolito ya existe sin flores)
+                    const treeReveal = tr.stageIdx === 5 ? clamp01((act - 0.12) * 1.18) : 1;
+                    if (treeReveal <= 0.01) {
+                        ctx.restore();
+                        return;
+                    }
+
+                    ctx.save();
+                    const boost = idx === 0 ? 1 + state.growBoost * 0.12 : 1;
+                    ctx.scale(treeReveal, treeReveal * boost);
+
+                    // Tronquito pequeño minimalista
+                    const trunkGrad = ctx.createLinearGradient(0, 0, 0, -tr.trunkH);
+                    trunkGrad.addColorStop(0, "#006A7A");
+                    trunkGrad.addColorStop(0.45, "#7B502B");
+                    trunkGrad.addColorStop(1, "#5C3A1D");
+
+                    ctx.beginPath();
+                    ctx.moveTo(-tr.trunkW, 0);
+                    ctx.quadraticCurveTo(-tr.trunkW * 0.7, -tr.trunkH * 0.5, -tr.trunkW * 0.45, -tr.trunkH);
+                    ctx.lineTo(tr.trunkW * 0.45, -tr.trunkH);
+                    ctx.quadraticCurveTo(tr.trunkW * 0.7, -tr.trunkH * 0.5, tr.trunkW, 0);
+                    ctx.closePath();
+                    ctx.fillStyle = trunkGrad;
+                    ctx.fill();
+
+                    // Dos pequeñas ramas internas
+                    ctx.strokeStyle = "#6C4524";
+                    ctx.lineWidth = 2;
+                    ctx.lineCap = "round";
+                    ctx.beginPath();
+                    ctx.moveTo(0, -tr.trunkH * 0.72);
+                    ctx.lineTo(-14 * tr.canopyScale + sway * 0.4, -tr.trunkH * 1.02);
+                    ctx.moveTo(0, -tr.trunkH * 0.76);
+                    ctx.lineTo(14 * tr.canopyScale + sway * 0.4, -tr.trunkH * 1.0);
+                    ctx.stroke();
+
+                    // Copa compacta Liquid Glass del arbolito
+                    const cs = tr.canopyScale;
+                    const cyBase = -tr.trunkH - 8 * cs;
+                    const clusters = [
+                        { x: -18 * cs, y: cyBase + 4 * cs,  r: 20 * cs, c1: "#35C2D6", c2: "#006A7A" },
+                        { x: 18 * cs,  y: cyBase + 4 * cs,  r: 20 * cs, c1: "#6CC02E", c2: "#2E9F19" },
+                        { x: 0,        y: cyBase - 14 * cs, r: 24 * cs, c1: "#8CE058", c2: "#2E9F19" }
+                    ];
+                    if (tr.stageIdx >= 6) {
+                        clusters.push({ x: 0, y: cyBase + 8 * cs, r: 19 * cs, c1: "#6CC02E", c2: "#1E7824" });
+                    }
+
+                    clusters.forEach((cl, i) => {
+                        const cx = cl.x + sway * (0.45 + (i % 2) * 0.15);
+                        const cy = cl.y + Math.cos(time * 0.0018 + i) * 0.9;
+                        const grad = ctx.createRadialGradient(cx - cl.r * 0.28, cy - cl.r * 0.28, 3, cx, cy, cl.r);
+                        grad.addColorStop(0, cl.c1);
+                        grad.addColorStop(1, cl.c2);
+
+                        ctx.globalAlpha = 0.88 * grow * treeReveal;
+                        ctx.beginPath();
+                        ctx.arc(cx, cy, cl.r, 0, Math.PI * 2);
+                        ctx.fillStyle = grad;
+                        ctx.fill();
+                        ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    });
+
+                    // Flores: SOLO aparecen cuando el usuario pulsa Florecer (2024) o Madurar (2025 -> 2 flores)
+                    ctx.globalAlpha = grow;
+                    if (tr.flowerCount === 1 && act > 0.05) {
+                        drawMinimalFlower(6 * cs + sway * 0.5, cyBase - 18 * cs, 8 * act, "#F4649A", time, 1, act);
+                    } else if (tr.flowerCount === 2 && act > 0.05) {
+                        const f1 = clamp01(act * 1.35);
+                        const f2 = clamp01((act - 0.22) * 1.35);
+                        if (f1 > 0.02) {
+                            drawMinimalFlower(-15 * cs + sway * 0.5, cyBase - 6 * cs, 9 * f1, "#F4649A", time, 1.2, f1);
+                        }
+                        if (f2 > 0.02) {
+                            drawMinimalFlower(16 * cs + sway * 0.5, cyBase - 16 * cs, 9.5 * f2, "#FFFFFF", time, 2.6, f2);
+                        }
+                    }
+
+                    ctx.restore();
+                    ctx.restore();
+                });
+            }
+
+            /* FASE 2026: Árbol grande y majestuoso (los frutos dorados salen al pulsar Cosechar) */
+            function drawMinimalEndTree(time, progress) {
+                const grow = clamp01((progress - 7.35) * 1.55);
+                if (grow <= 0.02) return;
+
+                const act = state.stageActionProgress[8];
+                const tx = NODE_XS[8];
+                const ty = stemYAt(tx, time);
+                const sway = Math.sin(time * 0.0014) * 2.8;
+
+                ctx.save();
+                ctx.globalAlpha *= grow;
+                ctx.translate(tx, ty);
+                ctx.scale(grow, grow);
+
+                const trunkGrad = ctx.createLinearGradient(0, 0, 0, -165);
+                trunkGrad.addColorStop(0, "#006A7A");
+                trunkGrad.addColorStop(0.28, "#7B502B");
+                trunkGrad.addColorStop(1, "#5C3A1D");
+
+                ctx.beginPath();
+                ctx.moveTo(-14, 0);
+                ctx.quadraticCurveTo(-10, -72, -7, -142);
+                ctx.lineTo(7, -142);
+                ctx.quadraticCurveTo(10, -72, 14, 0);
+                ctx.closePath();
+                ctx.fillStyle = trunkGrad;
+                ctx.fill();
+
+                ctx.strokeStyle = "#6C4524";
+                ctx.lineWidth = 4;
+                ctx.lineCap = "round";
+                ctx.beginPath();
+                ctx.moveTo(0, -112);
+                ctx.lineTo(-42 + sway * 0.4, -158);
+                ctx.moveTo(0, -116);
+                ctx.lineTo(42 + sway * 0.4, -155);
+                ctx.moveTo(0, -126);
+                ctx.lineTo(-18 + sway * 0.5, -172);
+                ctx.moveTo(0, -128);
+                ctx.lineTo(20 + sway * 0.5, -174);
+                ctx.stroke();
+
+                const canopy = [
+                    { x: -56, y: -158, r: 44, c1: "#35C2D6", c2: "#006A7A" },
+                    { x: 56,  y: -156, r: 44, c1: "#6CC02E", c2: "#2E9F19" },
+                    { x: -34, y: -196, r: 48, c1: "#58B947", c2: "#1E7824" },
+                    { x: 34,  y: -194, r: 48, c1: "#74C947", c2: "#2E9F19" },
+                    { x: 0,   y: -214, r: 54, c1: "#94E662", c2: "#2E9F19" },
+                    { x: -18, y: -152, r: 42, c1: "#6CC02E", c2: "#1E7824" },
+                    { x: 20,  y: -152, r: 42, c1: "#58B947", c2: "#006A7A" }
+                ];
+
+                canopy.forEach((cl, i) => {
+                    const cx = cl.x + sway * (0.5 + (i % 2) * 0.2);
+                    const cy = cl.y + Math.cos(time * 0.0018 + i) * 1.4;
+                    const grad = ctx.createRadialGradient(cx - cl.r * 0.3, cy - cl.r * 0.3, 5, cx, cy, cl.r);
+                    grad.addColorStop(0, cl.c1);
+                    grad.addColorStop(1, cl.c2);
+
+                    ctx.globalAlpha = 0.88 * grow;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, cl.r, 0, Math.PI * 2);
+                    ctx.fillStyle = grad;
+                    ctx.fill();
+                    ctx.strokeStyle = "rgba(255, 255, 255, 0.45)";
+                    ctx.lineWidth = 1.3;
+                    ctx.stroke();
+                });
+
+                // Frutos dorados: aparecen al pulsar el botón Cosechar
+                if (act > 0.04) {
+                    const fruits = [
+                        [-48, -162], [-24, -206], [4, -224],
+                        [36, -198], [58, -158], [-12, -156], [26, -154]
+                    ];
+                    fruits.forEach(([fx, fy], idx) => {
+                        const appear = clamp01((act - idx * 0.07) * 1.8);
+                        if (appear <= 0.02) return;
+                        const pulse = 0.85 + Math.sin(time * 0.003 + idx) * 0.15;
+                        const x = fx + sway * 0.6;
+                        ctx.globalAlpha = grow * appear;
+                        ctx.beginPath();
+                        ctx.arc(x, fy, 11 * pulse * appear, 0, Math.PI * 2);
+                        ctx.fillStyle = "rgba(253, 193, 1, 0.32)";
+                        ctx.fill();
+
+                        ctx.beginPath();
+                        ctx.arc(x, fy, 5.4 * appear, 0, Math.PI * 2);
+                        ctx.fillStyle = "#FDC101";
+                        ctx.fill();
+                        ctx.strokeStyle = "#FFFFFF";
+                        ctx.lineWidth = 1.1;
+                        ctx.stroke();
+                    });
+                }
+
+                ctx.restore();
+            }
+
+            /* FASE 2027: Brote luminoso + animación "PRÓXIMAMENTE..." */
+            function draw2027Proximamente(time, progress) {
+                const reveal = clamp01((progress - 8.15) * 1.35);
+                if (reveal <= 0.01) return;
+
+                const startX = NODE_XS[8];
+                const startY = stemYAt(startX, time);
+                const endX = NODE_XS[9];
+                const endY = BASE_Y - 12;
+
+                ctx.save();
+                ctx.globalAlpha *= reveal;
+
+                // Trazo de haz punteado viajando desde el árbol (2026) hacia 2027
+                const tipX = startX + (endX - startX) * reveal;
+                const tipY = startY + (endY - startY) * reveal;
+
+                ctx.save();
+                ctx.setLineDash([6, 8]);
+                ctx.lineDashOffset = -(time * 0.04);
+                const linkGrad = ctx.createLinearGradient(startX, startY, endX, endY);
+                linkGrad.addColorStop(0, "#2E9F19");
+                linkGrad.addColorStop(0.5, "#35C2D6");
+                linkGrad.addColorStop(1, "#FDC101");
+                ctx.beginPath();
+                ctx.moveTo(startX, startY);
+                ctx.quadraticCurveTo((startX + endX) / 2, BASE_Y - 26, tipX, tipY);
+                ctx.strokeStyle = linkGrad;
+                ctx.lineWidth = 3;
+                ctx.stroke();
+                ctx.restore();
+
+                // Anillos expansivos de horizonte futuro
+                for (let r = 0; r < 3; r++) {
+                    const phase = ((time * 0.00055) + r * 0.33) % 1;
+                    const rad = 22 + phase * 76;
+                    ctx.beginPath();
+                    ctx.arc(endX, endY, rad, 0, Math.PI * 2);
+                    ctx.strokeStyle = `rgba(53, 194, 214, ${(1 - phase) * 0.42 * reveal})`;
+                    ctx.lineWidth = 1.6;
+                    ctx.stroke();
+                }
+
+                // Orbe semilla del futuro 2027
+                const pulse = 1 + Math.sin(time * 0.0035) * 0.08;
+                const orbGrad = ctx.createRadialGradient(endX, endY, 4, endX, endY, 54 * pulse);
+                orbGrad.addColorStop(0, "rgba(255, 255, 255, 0.95)");
+                orbGrad.addColorStop(0.35, "rgba(253, 193, 1, 0.45)");
+                orbGrad.addColorStop(0.7, "rgba(53, 194, 214, 0.22)");
+                orbGrad.addColorStop(1, "rgba(53, 194, 214, 0)");
+                ctx.fillStyle = orbGrad;
+                ctx.beginPath();
+                ctx.arc(endX, endY, 54 * pulse, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Estrella botánica giratoria sutil en el centro
+                ctx.save();
+                ctx.translate(endX, endY);
+                ctx.rotate(time * 0.0007);
+                for (let k = 0; k < 4; k++) {
+                    ctx.rotate(Math.PI / 2);
+                    ctx.beginPath();
+                    ctx.moveTo(0, -16);
+                    ctx.quadraticCurveTo(4, -4, 16, 0);
+                    ctx.quadraticCurveTo(4, 4, 0, 16);
+                    ctx.quadraticCurveTo(-4, 4, -16, 0);
+                    ctx.quadraticCurveTo(-4, -4, 0, -16);
+                    ctx.fillStyle = "rgba(255, 255, 255, 0.85)";
+                    ctx.fill();
+                }
+                ctx.restore();
+
+                // Partículas orbitales suaves
+                for (let i = 0; i < 10; i++) {
+                    const ang = time * 0.0012 + (i / 10) * Math.PI * 2;
+                    const dist = 42 + Math.sin(time * 0.002 + i) * 10;
+                    const px = endX + Math.cos(ang) * dist;
+                    const py = endY + Math.sin(ang) * (dist * 0.62);
+                    ctx.beginPath();
+                    ctx.arc(px, py, i % 2 === 0 ? 2.5 : 1.8, 0, Math.PI * 2);
+                    ctx.fillStyle = i % 2 === 0 ? "#FDC101" : "#35C2D6";
+                    ctx.fill();
+                }
+
+                // Destellos extra si el usuario toca 2027
+                state.futurePulseParticles = state.futurePulseParticles.filter((p) => {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.life -= 0.024;
+                    if (p.life <= 0) return false;
+                    ctx.globalAlpha = p.life;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.fill();
+                    return true;
+                });
+                ctx.globalAlpha = reveal;
+
+                // Texto animado "2027" + "PRÓXIMAMENTE..."
+                const dotsCount = Math.floor((time / 480) % 4);
+                const dots = ".".repeat(dotsCount);
+
+                ctx.textAlign = "center";
+                ctx.font = "900 32px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+                const textGrad = ctx.createLinearGradient(endX - 90, endY - 72, endX + 90, endY - 40);
+                const shimmerShift = (Math.sin(time * 0.0025) + 1) * 0.5;
+                textGrad.addColorStop(0, "#006A7A");
+                textGrad.addColorStop(Math.max(0.05, Math.min(0.95, shimmerShift)), "#2E9F19");
+                textGrad.addColorStop(1, "#D99B00");
+
+                ctx.fillStyle = textGrad;
+                ctx.fillText("2027", endX, endY - 56);
+
+                ctx.font = "800 15px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+                ctx.fillStyle = "#1A2233";
+                ctx.fillText(`PRÓXIMAMENTE${dots}`, endX, endY + 58);
+
+                ctx.restore();
+            }
+
+            function drawStageYearLabels(time, progress) {
+                ctx.save();
+                ctx.textAlign = "center";
+                ctx.font = "800 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+
+                STAGES.forEach((st, i) => {
+                    if (i > Math.floor(progress + 0.35)) return;
+                    const x = NODE_XS[i];
+                    const y = stemYAt(x, time);
+                    const labelY = i === 0 ? y + 58 : (i >= 5 ? y + 28 : (i % 2 === 0 ? y - 18 : y + 26));
+                    ctx.fillStyle = i === state.currentStep && state.completedCount < STAGES.length
+                        ? "#006A7A"
+                        : "rgba(26, 34, 51, 0.60)";
+                    ctx.fillText(st.year, x, labelY);
+                });
+                ctx.restore();
+            }
+
+            /* ======================================================================
+               5. LAS 8+1 ANIMACIONES EN CANVAS SOBRE LA ETAPA ENFOCADA
+               ====================================================================== */
+            function spawnEffectParticles(id, cx, cy) {
+                state.particles = [];
+
+                switch (id) {
+                    case "sembrar":
+                        for (let i = 0; i < 16; i++) {
+                            state.particles.push({
+                                kind: "soilDust",
+                                x: cx + (Math.random() - 0.5) * 38,
+                                y: cy,
+                                vx: (Math.random() - 0.5) * 2.2,
+                                vy: -1.1 - Math.random() * 1.8,
+                                r: 2 + Math.random() * 2.8,
+                                delay: 0.42 + Math.random() * 0.14,
+                                color: i % 2 === 0 ? "#FFD015" : "#B67336"
+                            });
+                        }
+                        break;
+
+                    case "regar":
+                        for (let i = 0; i < 20; i++) {
+                            state.particles.push({
+                                kind: "rainDrop",
+                                x: cx + (Math.random() - 0.5) * 90,
+                                y: cy - 130 + Math.random() * 40,
+                                vx: -0.2 + Math.random() * 0.4,
+                                vy: 3.8 + Math.random() * 1.8,
+                                len: 10 + Math.random() * 6,
+                                delay: (i % 7) * 0.08
+                            });
+                        }
+                        break;
+
+                    case "solear":
+                        for (let i = 0; i < 18; i++) {
+                            state.particles.push({
+                                kind: "sunMote",
+                                x: cx + (Math.random() - 0.5) * 120,
+                                y: cy + (Math.random() - 0.5) * 110,
+                                vy: -0.45 - Math.random() * 0.5,
+                                r: 2 + Math.random() * 3,
+                                phase: Math.random() * Math.PI * 2
+                            });
+                        }
+                        break;
+
+                    case "cuidar":
+                        for (let i = 0; i < 16; i++) {
+                            state.particles.push({
+                                kind: "firefly",
+                                ang: (i / 16) * Math.PI * 2,
+                                radius: 42 + (i % 3) * 14,
+                                yOffset: -24 - (i % 4) * 12,
+                                speed: 0.035 + (i % 3) * 0.01
+                            });
+                        }
+                        break;
+
+                    case "mimar":
+                        for (let i = 0; i < 12; i++) {
+                            state.particles.push({
+                                kind: "heart",
+                                x: cx + (Math.random() - 0.5) * 76,
+                                y: cy + 28 + Math.random() * 24,
+                                vy: -1.0 - Math.random() * 0.75,
+                                size: 8 + Math.random() * 5,
+                                phase: Math.random() * Math.PI * 2,
+                                color: i % 2 === 0 ? "rgba(244, 100, 154, 0.88)" : "rgba(255, 208, 21, 0.88)",
+                                delay: i * 0.06
+                            });
+                        }
+                        break;
+
+                    case "crecer":
+                        for (let i = 0; i < 18; i++) {
+                            state.particles.push({
+                                kind: "vineSpark",
+                                side: i % 2 === 0 ? 1 : -1,
+                                delay: (i % 6) * 0.07,
+                                r: 2.2 + Math.random() * 2
+                            });
+                        }
+                        break;
+
+                    case "florecer":
+                    case "madurar": {
+                        const colors = id === "madurar"
+                            ? ["#FDC101", "#FFFFFF", "#F4649A", "#FFD015"]
+                            : ["#F4649A", "#FFD015", "#35C2D6", "#FFFFFF"];
+                        const yCenter = id === "madurar" ? cy - 92 : cy - 82;
+                        for (let i = 0; i < 22; i++) {
+                            const ang = (i / 22) * Math.PI * 2;
+                            state.particles.push({
+                                kind: "petal",
+                                x: cx + (Math.random() - 0.5) * 36,
+                                y: yCenter + (Math.random() - 0.5) * 30,
+                                vx: Math.cos(ang) * (1.1 + Math.random() * 1.2),
+                                vy: Math.sin(ang) * (0.85 + Math.random() * 1.0) - 0.25,
+                                rot: Math.random() * Math.PI * 2,
+                                vrot: (Math.random() - 0.5) * 0.1,
+                                color: colors[i % colors.length],
+                                delay: (i % 5) * 0.06
+                            });
+                        }
+                        break;
+                    }
+
+                    case "cosechar":
+                        for (let i = 0; i < 16; i++) {
+                            state.particles.push({
+                                kind: "goldenFruit",
+                                x: cx + (Math.random() - 0.5) * 140,
+                                y: cy - 165 + (Math.random() - 0.5) * 75,
+                                vx: (Math.random() - 0.5) * 1.0,
+                                vy: 0.7 + Math.random() * 0.9,
+                                r: 4.5 + Math.random() * 3,
+                                delay: i * 0.05
+                            });
+                        }
+                        break;
+                }
+            }
+
+            function drawActiveFx(time) {
+                const fx = state.activeFx;
+                if (!fx) return;
+                const elapsedSec = (time - fx.startTime) / 1000;
+                const progress = clamp01(elapsedSec / (fx.duration / 1000));
+                const { cx, cy } = fx;
+
+                ctx.save();
+
+                if (fx.id === "sembrar") {
+                    if (progress < 0.56) {
+                        const t = clamp01(progress / 0.54);
+                        const sx = cx - 12 * (1 - t);
+                        const sy = cy - 46 + 48 * (t * t);
+                        ctx.save();
+                        ctx.translate(sx, sy);
+                        ctx.rotate(0.22 - t * 0.4);
+                        ctx.beginPath();
+                        ctx.moveTo(13, 0);
+                        ctx.bezierCurveTo(5, -11, -11, -10, -13, 0);
+                        ctx.bezierCurveTo(-11, 10, 5, 11, 13, 0);
+                        ctx.fillStyle = "#FFE07D";
+                        ctx.fill();
+                        ctx.strokeStyle = "#6E3F19";
+                        ctx.lineWidth = 1.3;
+                        ctx.stroke();
+                        ctx.restore();
+                    }
+                    if (progress > 0.48) {
+                        const rp = clamp01((progress - 0.48) / 0.52);
+                        ctx.beginPath();
+                        ctx.ellipse(cx, cy + 4, 16 + rp * 38, 4 + rp * 9, 0, 0, Math.PI * 2);
+                        ctx.strokeStyle = `rgba(255, 208, 21, ${1 - rp})`;
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+                    }
+                    state.particles.forEach((p) => {
+                        if (elapsedSec < p.delay) return;
+                        const age = elapsedSec - p.delay;
+                        const a = clamp01(1 - age / 0.72);
+                        if (a <= 0) return;
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.vy += 0.06;
+                        ctx.globalAlpha = a;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                        ctx.fillStyle = p.color;
+                        ctx.fill();
+                    });
+                }
+
+                if (fx.id === "regar") {
+                    state.particles.forEach((p) => {
+                        if (elapsedSec < p.delay) return;
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        if (p.y > cy + 20) {
+                            ctx.beginPath();
+                            ctx.ellipse(p.x, cy + 16, 8, 2.8, 0, 0, Math.PI * 2);
+                            ctx.strokeStyle = "rgba(53, 194, 214, 0.55)";
+                            ctx.lineWidth = 1.3;
+                            ctx.stroke();
+                            p.y = cy - 125 + Math.random() * 25;
+                            p.x = cx + (Math.random() - 0.5) * 90;
+                        }
+                        const fade = progress > 0.8 ? clamp01((1 - progress) * 5) : 0.9;
+                        ctx.globalAlpha = fade;
+                        const dropGrad = ctx.createLinearGradient(p.x, p.y - p.len, p.x, p.y);
+                        dropGrad.addColorStop(0, "rgba(255, 255, 255, 0.15)");
+                        dropGrad.addColorStop(1, "rgba(29, 143, 225, 0.88)");
+                        ctx.strokeStyle = dropGrad;
+                        ctx.lineWidth = 2.1;
+                        ctx.lineCap = "round";
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y - p.len);
+                        ctx.lineTo(p.x, p.y);
+                        ctx.stroke();
+                    });
+                }
+
+                if (fx.id === "solear") {
+                    const intensity = Math.sin(progress * Math.PI);
+                    [-0.16, 0, 0.16].forEach((offset, idx) => {
+                        ctx.save();
+                        ctx.translate(cx + 95, cy - 120);
+                        ctx.rotate(2.18 + offset);
+                        const rayGrad = ctx.createLinearGradient(0, 0, 260, 0);
+                        rayGrad.addColorStop(0, `rgba(255, 216, 95, ${0.42 * intensity})`);
+                        rayGrad.addColorStop(1, "rgba(255, 216, 95, 0)");
+                        ctx.fillStyle = rayGrad;
+                        ctx.beginPath();
+                        ctx.moveTo(0, -7);
+                        ctx.lineTo(260, -34 - idx * 5);
+                        ctx.lineTo(260, 34 + idx * 5);
+                        ctx.lineTo(0, 7);
+                        ctx.closePath();
+                        ctx.fill();
+                        ctx.restore();
+                    });
+                    state.particles.forEach((p) => {
+                        p.y += p.vy;
+                        ctx.globalAlpha = intensity * (0.45 + 0.45 * Math.sin(time * 0.006 + p.phase));
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                        ctx.fillStyle = "#FFD015";
+                        ctx.fill();
+                    });
+                }
+
+                if (fx.id === "cuidar") {
+                    const pulse = Math.sin(progress * Math.PI);
+                    ctx.beginPath();
+                    ctx.arc(cx, cy - 26, 58, Math.PI, Math.PI + Math.PI * Math.min(1, progress * 1.35));
+                    ctx.strokeStyle = `rgba(46, 196, 182, ${0.88 * pulse})`;
+                    ctx.lineWidth = 2.5;
+                    ctx.lineCap = "round";
+                    ctx.stroke();
+
+                    state.particles.forEach((p) => {
+                        p.ang += p.speed;
+                        const fxX = cx + Math.cos(p.ang) * p.radius;
+                        const fxY = cy + p.yOffset + Math.sin(p.ang * 2) * 8;
+                        ctx.globalAlpha = pulse;
+                        ctx.beginPath();
+                        ctx.arc(fxX, fxY, 2.8, 0, Math.PI * 2);
+                        ctx.fillStyle = "#2EC4B6";
+                        ctx.fill();
+                    });
+                }
+
+                if (fx.id === "mimar") {
+                    state.particles.forEach((p) => {
+                        if (elapsedSec < p.delay) return;
+                        p.y += p.vy;
+                        const x = p.x + Math.sin(time * 0.005 + p.phase) * 11;
+                        const a = clamp01(1 - (elapsedSec - p.delay) / 1.02);
+                        if (a <= 0) return;
+                        drawHeartWatercolor(x, p.y, p.size, p.color, a);
+                    });
+                }
+
+                if (fx.id === "crecer") {
+                    state.growBoost = Math.sin(progress * Math.PI);
+                    const intensity = Math.sin(progress * Math.PI);
+                    state.particles.forEach((p, idx) => {
+                        if (elapsedSec < p.delay) return;
+                        const age = clamp01((elapsedSec - p.delay) / 0.85);
+                        const y = cy + 8 - age * 130;
+                        const x = cx + Math.sin(age * Math.PI * 3 + idx) * 30 * p.side;
+                        ctx.globalAlpha = intensity * (1 - age * 0.5);
+                        ctx.beginPath();
+                        ctx.arc(x, y, p.r, 0, Math.PI * 2);
+                        ctx.fillStyle = idx % 2 === 0 ? "#6CC02E" : "#FFD015";
+                        ctx.fill();
+                    });
+                } else {
+                    state.growBoost = 0;
+                }
+
+                if (fx.id === "florecer" || fx.id === "madurar") {
+                    state.particles.forEach((p) => {
+                        if (elapsedSec < p.delay) return;
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.vy += 0.02;
+                        p.rot += p.vrot;
+                        const a = clamp01(1 - (elapsedSec - p.delay) / 1.05);
+                        if (a <= 0) return;
+                        ctx.save();
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate(p.rot);
+                        ctx.globalAlpha = a;
+                        ctx.beginPath();
+                        ctx.ellipse(0, 0, 7.5, 3.8, 0, 0, Math.PI * 2);
+                        ctx.fillStyle = p.color;
+                        ctx.fill();
+                        ctx.restore();
+                    });
+                }
+
+                if (fx.id === "cosechar") {
+                    const burst = Math.sin(progress * Math.PI);
+                    const sunBurst = ctx.createRadialGradient(cx, cy - 165, 14, cx, cy - 165, 155);
+                    sunBurst.addColorStop(0, `rgba(255, 240, 170, ${0.58 * burst})`);
+                    sunBurst.addColorStop(0.6, `rgba(253, 193, 1, ${0.24 * burst})`);
+                    sunBurst.addColorStop(1, "rgba(253, 193, 1, 0)");
+                    ctx.fillStyle = sunBurst;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy - 165, 155, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    state.particles.forEach((p) => {
+                        if (elapsedSec < p.delay) return;
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        const a = clamp01(1 - (elapsedSec - p.delay) / 1.1);
+                        if (a <= 0) return;
+                        ctx.globalAlpha = a;
+                        ctx.beginPath();
+                        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                        ctx.fillStyle = "#FDC101";
+                        ctx.fill();
+                    });
+                }
+
+                ctx.restore();
+            }
+
+            /* Bucle principal con FPS adaptativos (60fps en animación, ~25-30fps en reposo para gama baja) */
+            let lastDrawTime = 0;
+            function renderScene(time) {
+                window.requestAnimationFrame(renderScene);
+                if (state.isModalOpen || document.hidden) {
+                    lastDrawTime = time;
+                    return;
+                }
+
+                const isSettled =
+                    !state.activeFx &&
+                    state.futurePulseParticles.length === 0 &&
+                    Math.abs(state.targetProgress - state.visualProgress) < 0.004 &&
+                    Math.abs(state.cam.tx - state.cam.x) < 0.25 &&
+                    Math.abs(state.cam.ty - state.cam.y) < 0.25 &&
+                    Math.abs(state.cam.tz - state.cam.zoom) < 0.002;
+
+                const minFrameMs = isSettled ? (isLowPowerDevice ? 42 : 34) : 0;
+                if (lastDrawTime && (time - lastDrawTime) < minFrameMs) return;
+
+                const dt = lastDrawTime ? Math.min(64, time - lastDrawTime) : 16.67;
+                lastDrawTime = time;
+                const frameFactor = dt / 16.67;
+
+                // Interpolación independiente de FPS
+                const progAlpha = 1 - Math.pow(1 - 0.065, frameFactor);
+                state.visualProgress += (state.targetProgress - state.visualProgress) * progAlpha;
+                if (Math.abs(state.targetProgress - state.visualProgress) < 0.002) {
+                    state.visualProgress = state.targetProgress;
+                }
+
+                // Transformación en vivo de la etapa actual mientras corre su animación
+                if (state.activeFx) {
+                    const fxProgress = clamp01((time - state.activeFx.startTime) / state.activeFx.duration);
+                    const eased = clamp01((fxProgress - 0.22) / 0.63);
+                    const smooth = 1 - Math.pow(1 - eased, 2);
+                    state.stageActionProgress[state.currentStep] = Math.max(
+                        state.stageActionProgress[state.currentStep],
+                        smooth
+                    );
+                }
+
+                const camAlpha = 1 - Math.pow(1 - state.cam.speed, frameFactor);
+                state.cam.x += (state.cam.tx - state.cam.x) * camAlpha;
+                state.cam.y += (state.cam.ty - state.cam.y) * camAlpha;
+                state.cam.zoom += (state.cam.tz - state.cam.zoom) * camAlpha;
+
+                ctx.clearRect(0, 0, LOGICAL_W, LOGICAL_H);
+
+                ctx.save();
+                ctx.translate(LOGICAL_W / 2, LOGICAL_H / 2);
+                ctx.scale(state.cam.zoom, state.cam.zoom);
+                ctx.translate(-state.cam.x, -state.cam.y);
+
+                drawHorizonGuide();
+                drawHorizontalMainStem(time, state.visualProgress);
+                drawSeedOrigin(time);
+                drawBranchesOnStem(time, state.visualProgress);
+                drawGrowingMiniTrees(time, state.visualProgress);
+                drawMinimalEndTree(time, state.visualProgress);
+                draw2027Proximamente(time, state.visualProgress);
+                drawStageYearLabels(time, state.visualProgress);
+                drawActiveFx(time);
+
+                ctx.restore();
+            }
+            window.requestAnimationFrame(renderScene);
+
+            /* ======================================================================
+               6. COREOGRAFÍA POR ETAPA: ANIMAR -> ALEJAR Y CORRER TALLO -> ENFOCAR
+               ====================================================================== */
+            async function handleCurrentButtonClick(btnEl) {
+                if (state.isAnimating || state.completedCount >= STAGES.length) return;
+                state.isAnimating = true;
+                state.isOverview = false;
+                btnEl.disabled = true;
+
+                const idx = state.currentStep;
+                const stage = STAGES[idx];
+
+                // Asegurar cámara enfocada en grande en la etapa actual antes de animar
+                const curCam = getStageCameraTarget(idx);
+                setCameraTarget(curCam.x, curCam.y, curCam.zoom, 0.14);
+
+                const animDuration = stage.id === "cosechar" ? 1450 : 1220;
+                const cx = NODE_XS[idx];
+                const cy = stemYAt(cx, performance.now());
+
+                // 1. Reproducir animación de esta etapa en primer plano
+                state.activeFx = {
+                    id: stage.id,
+                    cx,
+                    cy,
+                    startTime: performance.now(),
+                    duration: animDuration
+                };
+                spawnEffectParticles(stage.id, cx, cy);
+
+                await new Promise((resolve) => window.setTimeout(resolve, animDuration));
+                state.stageActionProgress[idx] = 1;
+                state.activeFx = null;
+                state.particles = [];
+                state.growBoost = 0;
+
+                // Breve pausa para apreciar el cambio recién ocurrido antes de alejar la cámara
+                await new Promise((resolve) => window.setTimeout(resolve, 260));
+
+                // Desaparece el botón actual
+                btnEl.classList.add("is-leaving");
+                updateHeaderBadges();
+
+                // 2. Alejar cámara para ver correr el tallo horizontal hacia el siguiente hito
+                const nextIdx = idx + 1; // 1..8 o 9 (2027)
+                const midX = (NODE_XS[idx] + NODE_XS[nextIdx]) / 2;
+                const midZoom = nextIdx >= 8 ? 0.88 : 1.05;
+                setCameraTarget(midX, BASE_Y - 18, midZoom, 0.08);
+                state.targetProgress = nextIdx;
+
+                await new Promise((resolve) => window.setTimeout(resolve, 1150));
+
+                // 3. Hacer zoom y centrar en grande la siguiente etapa (o 2027 PRÓXIMAMENTE...)
+                state.completedCount += 1;
+                if (nextIdx < STAGES.length) {
+                    state.currentStep = nextIdx;
+                }
+                const nextCam = getStageCameraTarget(nextIdx);
+                setCameraTarget(nextCam.x, nextCam.y, nextCam.zoom, 0.075);
+
+                await new Promise((resolve) => window.setTimeout(resolve, 680));
+
+                state.isAnimating = false;
+                renderActiveButton(true);
+            }
+
+            function resetTimeline() {
+                if (state.isAnimating) return;
+                state.currentStep = 0;
+                state.completedCount = 0;
+                state.isOverview = false;
+                state.targetProgress = 0;
+                state.stageActionProgress.fill(0);
+                const c0 = getStageCameraTarget(0);
+                setCameraTarget(c0.x, c0.y, c0.zoom, 0.085);
+                renderActiveButton(true);
+            }
+
+            /* ======================================================================
+               7. CLIC EN EL CANVAS (MAPEO INVERSO DE CÁMARA) -> MODAL O DESTELLO 2027
+               ====================================================================== */
+            el.canvas.addEventListener("click", (e) => {
+                if (state.isAnimating) return;
+                const rect = el.canvas.getBoundingClientRect();
+                const canvasX = ((e.clientX - rect.left) / rect.width) * LOGICAL_W;
+                const worldX = (canvasX - LOGICAL_W / 2) / state.cam.zoom + state.cam.x;
+
+                const at2027 = state.completedCount >= STAGES.length;
+                if (at2027 && !state.isOverview) {
+                    // Destello interactivo en 2027 PRÓXIMAMENTE...
+                    for (let i = 0; i < 14; i++) {
+                        const ang = (i / 14) * Math.PI * 2;
+                        state.futurePulseParticles.push({
+                            x: NODE_XS[9],
+                            y: BASE_Y - 12,
+                            vx: Math.cos(ang) * (1.2 + Math.random() * 1.4),
+                            vy: Math.sin(ang) * (0.9 + Math.random() * 1.1),
+                            r: 2.5 + Math.random() * 2,
+                            life: 1,
+                            color: i % 2 === 0 ? "#FDC101" : "#35C2D6"
+                        });
+                    }
+                    return;
+                }
+
+                const maxUnlocked = at2027 ? STAGES.length - 1 : state.currentStep;
+                if (!state.isOverview) {
+                    openGalleryModal(maxUnlocked);
+                    return;
+                }
+
+                let bestIdx = maxUnlocked;
+                let bestDist = Infinity;
+                for (let i = 0; i <= maxUnlocked; i++) {
+                    const dist = Math.abs(worldX - NODE_XS[i]);
+                    if (dist < bestDist) {
+                        bestDist = dist;
+                        bestIdx = i;
+                    }
+                }
+                openGalleryModal(bestDist < 95 ? bestIdx : maxUnlocked);
+            });
+
+            /* ======================================================================
+               8. MODAL DE COLLAGE SOBREPUESTO + VISOR INDIVIDUAL (DOM DINÁMICO + lazy)
+               ====================================================================== */
+            /* Layout adaptativo según la cantidad de fotos de cada año (4, 8 o 11) */
+            const COLLAGE_LAYOUT_11 = [
+                { left: "30%", top: "26%", w: "40%", h: "47%", rot: "-0.7deg", z: 22, isCenter: true },
+                { left: "2%",  top: "3%",  w: "31%", h: "30%", rot: "-2.8deg", z: 6 },
+                { left: "34%", top: "1%",  w: "31%", h: "28%", rot: "1.9deg",  z: 7 },
+                { left: "66%", top: "3%",  w: "32%", h: "30%", rot: "-2.1deg", z: 8 },
+                { left: "1%",  top: "33%", w: "29%", h: "33%", rot: "2.6deg",  z: 10 },
+                { left: "70%", top: "32%", w: "29%", h: "33%", rot: "-2.5deg", z: 11 },
+                { left: "2%",  top: "64%", w: "27%", h: "33%", rot: "-2.2deg", z: 12 },
+                { left: "26%", top: "68%", w: "26%", h: "30%", rot: "2.3deg",  z: 14 },
+                { left: "50%", top: "68%", w: "26%", h: "30%", rot: "-1.9deg", z: 15 },
+                { left: "73%", top: "63%", w: "26%", h: "34%", rot: "2.7deg",  z: 13 },
+                { left: "16%", top: "19%", w: "22%", h: "27%", rot: "3.1deg",  z: 9 }
+            ];
+
+            const COLLAGE_LAYOUT_10 = [
+                { left: "30%", top: "26%", w: "40%", h: "47%", rot: "-0.7deg", z: 22, isCenter: true },
+                { left: "2%",  top: "3%",  w: "31%", h: "31%", rot: "-2.7deg", z: 6 },
+                { left: "34%", top: "1%",  w: "31%", h: "29%", rot: "1.9deg",  z: 7 },
+                { left: "66%", top: "3%",  w: "32%", h: "31%", rot: "-2.1deg", z: 8 },
+                { left: "1%",  top: "33%", w: "29%", h: "34%", rot: "2.5deg",  z: 10 },
+                { left: "70%", top: "32%", w: "29%", h: "34%", rot: "-2.4deg", z: 11 },
+                { left: "3%",  top: "64%", w: "30%", h: "33%", rot: "-2.1deg", z: 12 },
+                { left: "34%", top: "67%", w: "30%", h: "31%", rot: "2.2deg",  z: 14 },
+                { left: "66%", top: "63%", w: "31%", h: "34%", rot: "-1.7deg", z: 13 },
+                { left: "16%", top: "19%", w: "23%", h: "28%", rot: "2.9deg",  z: 9 }
+            ];
+
+            const COLLAGE_LAYOUT_9 = [
+                { left: "29%", top: "26%", w: "42%", h: "46%", rot: "-0.6deg", z: 22, isCenter: true },
+                { left: "2%",  top: "3%",  w: "32%", h: "32%", rot: "-2.6deg", z: 6 },
+                { left: "34%", top: "1%",  w: "32%", h: "29%", rot: "1.8deg",  z: 7 },
+                { left: "66%", top: "3%",  w: "32%", h: "32%", rot: "-2.0deg", z: 8 },
+                { left: "1%",  top: "35%", w: "29%", h: "35%", rot: "2.4deg",  z: 10 },
+                { left: "70%", top: "34%", w: "29%", h: "35%", rot: "-2.3deg", z: 11 },
+                { left: "3%",  top: "65%", w: "31%", h: "33%", rot: "-1.9deg", z: 12 },
+                { left: "35%", top: "67%", w: "30%", h: "31%", rot: "2.0deg",  z: 14 },
+                { left: "66%", top: "65%", w: "31%", h: "33%", rot: "-1.6deg", z: 13 }
+            ];
+
+            const COLLAGE_LAYOUT_8 = [
+                { left: "29%", top: "26%", w: "42%", h: "46%", rot: "-0.6deg", z: 22, isCenter: true },
+                { left: "2%",  top: "3%",  w: "33%", h: "34%", rot: "-2.5deg", z: 6 },
+                { left: "34%", top: "1%",  w: "32%", h: "30%", rot: "1.8deg",  z: 7 },
+                { left: "65%", top: "4%",  w: "33%", h: "34%", rot: "-2.0deg", z: 8 },
+                { left: "1%",  top: "36%", w: "30%", h: "36%", rot: "2.4deg",  z: 10 },
+                { left: "69%", top: "36%", w: "30%", h: "36%", rot: "-2.3deg", z: 11 },
+                { left: "14%", top: "66%", w: "36%", h: "32%", rot: "-1.8deg", z: 13 },
+                { left: "51%", top: "65%", w: "36%", h: "33%", rot: "2.1deg",  z: 14 }
+            ];
+
+            const COLLAGE_LAYOUT_6 = [
+                { left: "28%", top: "24%", w: "44%", h: "48%", rot: "-0.6deg", z: 22, isCenter: true },
+                { left: "3%",  top: "4%",  w: "34%", h: "36%", rot: "-2.5deg", z: 6 },
+                { left: "62%", top: "4%",  w: "35%", h: "36%", rot: "2.2deg",  z: 7 },
+                { left: "2%",  top: "52%", w: "34%", h: "42%", rot: "2.4deg",  z: 9 },
+                { left: "34%", top: "64%", w: "32%", h: "33%", rot: "-1.7deg", z: 12 },
+                { left: "64%", top: "51%", w: "34%", h: "43%", rot: "-2.1deg", z: 10 }
+            ];
+
+            const COLLAGE_LAYOUT_5 = [
+                { left: "3%",  top: "4%",  w: "44%", h: "46%", rot: "-2.4deg", z: 6 },
+                { left: "51%", top: "3%",  w: "45%", h: "46%", rot: "2.1deg",  z: 8 },
+                { left: "27%", top: "26%", w: "46%", h: "48%", rot: "-0.8deg", z: 16 },
+                { left: "4%",  top: "52%", w: "43%", h: "44%", rot: "2.0deg",  z: 9 },
+                { left: "52%", top: "51%", w: "44%", h: "45%", rot: "-2.2deg", z: 11 }
+            ];
+
+            const COLLAGE_LAYOUT_4 = [
+                { left: "5%",  top: "5%",  w: "46%", h: "47%", rot: "-2.4deg", z: 6 },
+                { left: "48%", top: "4%",  w: "47%", h: "48%", rot: "2.1deg",  z: 8 },
+                { left: "7%",  top: "49%", w: "46%", h: "47%", rot: "1.9deg",  z: 9 },
+                { left: "47%", top: "48%", w: "48%", h: "48%", rot: "-2.0deg", z: 11 }
+            ];
+
+            function getCollageLayout(count) {
+                if (count === 4) return COLLAGE_LAYOUT_4;
+                if (count === 5) return COLLAGE_LAYOUT_5;
+                if (count === 6) return COLLAGE_LAYOUT_6;
+                if (count === 8) return COLLAGE_LAYOUT_8;
+                if (count === 9) return COLLAGE_LAYOUT_9;
+                if (count === 10) return COLLAGE_LAYOUT_10;
+                return COLLAGE_LAYOUT_11;
+            }
+
+            function buildArtisticMemoryUri(stageIndex, photoIndex) {
+                const st = STAGES[stageIndex];
+                const num = String(photoIndex + 1).padStart(2, "0");
+                const palettes = [
+                    ["#DDF4FA", "#35C2D6", "#1D8FE1"],
+                    ["#EAF9E6", "#6CC02E", "#2E9F19"],
+                    ["#FFF4D6", "#FFD015", "#E59819"],
+                    ["#FCEBF2", "#F4649A", "#006A7A"]
+                ];
+                const pal = palettes[(stageIndex + photoIndex) % palettes.length];
+                const svg = `
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+                        <defs>
+                            <linearGradient id="bg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="${pal[0]}"/>
+                                <stop offset="100%" stop-color="#FFFFFF"/>
+                            </linearGradient>
+                        </defs>
+                        <rect width="800" height="600" fill="url(#bg)"/>
+                        <circle cx="${170 + photoIndex * 48}" cy="${150 + (photoIndex % 3) * 70}" r="135" fill="${pal[1]}" fill-opacity="0.22"/>
+                        <circle cx="${620 - photoIndex * 38}" cy="${440 - (photoIndex % 3) * 60}" r="150" fill="${pal[2]}" fill-opacity="0.18"/>
+                        <text x="400" y="290" text-anchor="middle" fill="#1A2233" font-family="Arial,sans-serif" font-size="68" font-weight="900">Foto ${num}</text>
+                        <text x="400" y="348" text-anchor="middle" fill="${pal[2]}" font-family="Arial,sans-serif" font-size="28" font-weight="800">${st.year} · ${st.buttonLabel}</text>
+                    </svg>
+                `.trim();
+                return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+            }
+
+            function resolvePhotoSrc(stageIndex, photoIndex) {
+                const raw = STAGES[stageIndex].photos[photoIndex].src;
+                return raw && raw.trim() ? raw : buildArtisticMemoryUri(stageIndex, photoIndex);
+            }
+
+            let activeModalEl = null;
+
+            function openGalleryModal(stageIndex) {
+                if (activeModalEl) {
+                    activeModalEl.remove();
+                    activeModalEl = null;
+                }
+
+                state.isModalOpen = true;
+                const stage = STAGES[stageIndex];
+                const photos = stage.photos;
+                let activeSingleBackdrop = null;
+
+                const backdrop = document.createElement("div");
+                backdrop.className = "collage-modal-backdrop";
+                backdrop.setAttribute("role", "dialog");
+                backdrop.setAttribute("aria-modal", "true");
+                backdrop.setAttribute("aria-label", `Collage ${stage.year} ${stage.buttonLabel}`);
+
+                const dialog = document.createElement("div");
+                dialog.className = "collage-modal-dialog";
+
+                const yearTag = document.createElement("span");
+                yearTag.className = "collage-year-tag";
+                yearTag.textContent = `${stage.year} · ${stage.buttonLabel}`;
+
+                const closeCollageBtn = document.createElement("button");
+                closeCollageBtn.type = "button";
+                closeCollageBtn.className = "collage-close-btn";
+                closeCollageBtn.setAttribute("aria-label", "Cerrar collage");
+                closeCollageBtn.textContent = "✕";
+
+                const wall = document.createElement("div");
+                wall.className = "collage-wall";
+
+                function closeSinglePhoto() {
+                    if (!activeSingleBackdrop) return;
+                    const closing = activeSingleBackdrop;
+                    activeSingleBackdrop = null;
+                    closing.classList.remove("is-open");
+                    window.setTimeout(() => {
+                        closing.remove();
+                    }, 200);
+                }
+
+                function openSinglePhoto(photoIndex) {
+                    closeSinglePhoto();
+                    const photo = photos[photoIndex];
+                    const fallbackUri = buildArtisticMemoryUri(stageIndex, photoIndex);
+
+                    const singleBackdrop = document.createElement("div");
+                    singleBackdrop.className = "single-photo-backdrop";
+                    singleBackdrop.setAttribute("role", "dialog");
+                    singleBackdrop.setAttribute("aria-modal", "true");
+                    singleBackdrop.setAttribute("aria-label", photo.caption || `Foto ${photoIndex + 1}`);
+
+                    const closeSingleBtn = document.createElement("button");
+                    closeSingleBtn.type = "button";
+                    closeSingleBtn.className = "single-photo-close-btn";
+                    closeSingleBtn.setAttribute("aria-label", "Volver al collage");
+                    closeSingleBtn.textContent = "✕";
+
+                    const frame = document.createElement("div");
+                    frame.className = "single-photo-frame";
+
+                    const bigImg = document.createElement("img");
+                    bigImg.src = resolvePhotoSrc(stageIndex, photoIndex);
+                    bigImg.alt = photo.caption || `Recuerdo ${photoIndex + 1}`;
+                    bigImg.loading = "lazy";
+                    bigImg.decoding = "async";
+                    bigImg.addEventListener("error", () => {
+                        if (bigImg.src !== fallbackUri) bigImg.src = fallbackUri;
+                    }, { once: true });
+
+                    frame.appendChild(bigImg);
+                    singleBackdrop.append(closeSingleBtn, frame);
+
+                    closeSingleBtn.addEventListener("click", closeSinglePhoto);
+                    singleBackdrop.addEventListener("click", (e) => {
+                        if (e.target === singleBackdrop) closeSinglePhoto();
+                    });
+
+                    document.body.appendChild(singleBackdrop);
+                    activeSingleBackdrop = singleBackdrop;
+
+                    requestAnimationFrame(() => {
+                        singleBackdrop.classList.add("is-open");
+                        closeSingleBtn.focus();
+                    });
+                }
+
+                const layout = getCollageLayout(photos.length);
+                photos.forEach((photo, idx) => {
+                    const pos = layout[idx % layout.length];
+                    const tile = document.createElement("button");
+                    tile.type = "button";
+                    tile.className = `collage-photo-tile${pos.isCenter ? " is-center-photo" : ""}`;
+                    tile.setAttribute("aria-label", `Abrir foto ${idx + 1}`);
+                    tile.style.left = pos.left;
+                    tile.style.top = pos.top;
+                    tile.style.width = pos.w;
+                    tile.style.height = pos.h;
+                    tile.style.zIndex = String(pos.z);
+                    tile.style.setProperty("--rot", pos.rot);
+
+                    if (!pos.isCenter) {
+                        // Desplazamiento inicial desde el centro (Clausura) hacia afuera
+                        const centerX = parseFloat(pos.left) + parseFloat(pos.w) * 0.5;
+                        const centerY = parseFloat(pos.top) + parseFloat(pos.h) * 0.5;
+                        const fromX = ((50 - centerX) * 1.8).toFixed(1) + "%";
+                        const fromY = ((50 - centerY) * 1.8).toFixed(1) + "%";
+                        tile.style.setProperty("--from-x", fromX);
+                        tile.style.setProperty("--from-y", fromY);
+                        tile.style.setProperty("--stagger", `${70 + idx * 38}ms`);
+                    }
+
+                    const fallbackUri = buildArtisticMemoryUri(stageIndex, idx);
+                    const img = document.createElement("img");
+                    img.src = resolvePhotoSrc(stageIndex, idx);
+                    img.alt = photo.caption || `Recuerdo ${idx + 1}`;
+                    img.width = 400;
+                    img.height = 300;
+                    img.loading = pos.isCenter ? "eager" : "lazy";
+                    img.decoding = "async";
+                    if (pos.isCenter) img.fetchPriority = "high";
+                    img.addEventListener("error", () => {
+                        if (img.src !== fallbackUri) img.src = fallbackUri;
+                    }, { once: true });
+
+                    tile.appendChild(img);
+                    tile.addEventListener("click", () => openSinglePhoto(idx));
+                    wall.appendChild(tile);
+                });
+
+                function closeModal() {
+                    if (activeSingleBackdrop) {
+                        activeSingleBackdrop.remove();
+                        activeSingleBackdrop = null;
+                    }
+                    document.removeEventListener("keydown", onKeyDown);
+                    document.body.style.overflow = "";
+                    backdrop.classList.remove("is-open");
+                    window.setTimeout(() => {
+                        backdrop.remove();
+                        if (activeModalEl === backdrop) activeModalEl = null;
+                        state.isModalOpen = false;
+                    }, 220);
+                }
+
+                function onKeyDown(e) {
+                    if (e.key === "Escape") {
+                        if (activeSingleBackdrop) {
+                            closeSinglePhoto();
+                        } else {
+                            closeModal();
+                        }
+                    }
+                }
+
+                closeCollageBtn.addEventListener("click", closeModal);
+                backdrop.addEventListener("click", (e) => {
+                    if (e.target === backdrop) closeModal();
+                });
+
+                dialog.append(yearTag, closeCollageBtn, wall);
+                backdrop.appendChild(dialog);
+                document.addEventListener("keydown", onKeyDown);
+                document.body.style.overflow = "hidden";
+                document.body.appendChild(backdrop);
+                activeModalEl = backdrop;
+
+                requestAnimationFrame(() => {
+                    backdrop.classList.add("is-open");
+                    requestAnimationFrame(() => {
+                        wall.classList.add("is-spread");
+                    });
+                    closeCollageBtn.focus();
+                });
+            }
+
+            renderActiveButton(false);
+        })();
+    </script>
+</body>
+</html>
